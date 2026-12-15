@@ -1,5 +1,5 @@
+use crate::app::utils::get_current_datetime;
 use std::process::Command;
-use crate::lib::utils::get_current_datetime;
 
 pub fn place_wallpapers() {
     // Create a new command that runs bash
@@ -8,5 +8,9 @@ pub fn place_wallpapers() {
         .output()
         .expect("Failed to place wallpapers");
 
-    println!("[ {} ] Wallpapers Placed With Status {:?}", get_current_datetime(), output.status.code().unwrap());
-}   
+    println!(
+        "[ {} ] Wallpapers Placed With Status {:?}",
+        get_current_datetime(),
+        output.status
+    );
+}

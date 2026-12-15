@@ -65,9 +65,9 @@ Or set up your own cron job to run `/opt/autowall/autowall` as needed.
 
 ## File Structure
 - `src/main.rs`: Main entry point.
-- `src/lib/unsplash/`: Unsplash API integration and schema.
-- `src/lib/download.rs`: Download logic.
-- `src/lib/place.rs`: Wallpaper placement logic.
+- `src/app/unsplash/`: Unsplash API integration and schema.
+- `src/app/download.rs`: Download logic.
+- `src/app/place.rs`: Wallpaper placement logic.
 - `scripts/place.sh`: Copies wallpapers to Windows folder.
 - `scripts/autowall-cron`: Example cron script.
 - `autowall.env.template`: Example environment config.

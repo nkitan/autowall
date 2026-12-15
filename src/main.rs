@@ -1,18 +1,20 @@
 extern crate dotenv;
-mod lib;
+mod app;
 
-use lib::unsplash::integration as ui;
-use lib::download::download_file;
-use lib::place::place_wallpapers;
+use app::download::download_file;
+use app::place::place_wallpapers;
+use app::unsplash::integration as ui;
 
 #[tokio::main]
 async fn main() {
     dotenv::from_filename("autowall.env").ok();
-    let wallpapers_dir: String = std::env::var("WALLPAPER_STORAGE_LOCATION").expect("WALLPAPER_STORAGE_LOCATION is not set!");
-    let wallpapers_query: String = std::env::var("WALLPAPER_QUERY").expect("WALLPAPER_QUERY is not set!");
+    let wallpapers_dir: String = std::env::var("WALLPAPER_STORAGE_LOCATION")
+        .expect("WALLPAPER_STORAGE_LOCATION is not set!");
+    let wallpapers_query: String =
+        std::env::var("WALLPAPER_QUERY").expect("WALLPAPER_QUERY is not set!");
     let wallpapers_count: u8 = 3;
 
-    // Query wallpapers_query and download 2 random photos to wallpapers_dir
+    // Query wallpapers_query and download wallpapers_count random photos to wallpapers_dir
     match ui::get_random_photo(wallpapers_count, wallpapers_query).await {
         Ok(photos) => {
             for photo in photos {

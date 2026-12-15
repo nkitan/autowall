@@ -1,7 +1,7 @@
-use std::io;
 use std::fs;
+use std::io;
 
-use chrono::{Local, DateTime};
+use chrono::{DateTime, Local};
 
 pub async fn download_file(url: String, filename: String) {
     let response: reqwest::Response = reqwest::get(url).await.expect("Failed to download");
