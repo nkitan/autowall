@@ -1,6 +1,5 @@
 extern crate dotenv;
 mod lib;
-use std::u8;
 
 use lib::unsplash::integration as ui;
 use lib::download::download_file;

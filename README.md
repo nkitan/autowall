@@ -20,26 +20,31 @@ Autowall fetches and stores wallpapers from unsplash and stores it in a folder w
    git clone git@github.com:nkitan/autowall.git
    cd autowall
    ```
-2. **Run setup**
-   ```sh
-   bash setup.sh
-   ```
-   Provide sudo permissions if required.
-3. **Configure `scripts/place.sh`**
-   Edit the destination and source directories in `scripts/place.sh`:
-   ```sh
-   DEST=/mnt/c/Users/<USERNAME>/Pictures/Wallpapers/ for WSL 
-   or 
-   DEST=/mnt/windows_drive/Users/<USERNAME>/Pictures/Wallpapers/ for dualboot (Please note that for dual boot systems it is assumed that windows install drive is mounted at /mnt/windows_drive)
-   SRC=/opt/autowall/wallpapers/
-   ```
-   Replace `<USERNAME>` with your Windows username.
-4. **Set up environment variables**
+2. **Set up environment variables**
    ```sh
    cp autowall.env.template autowall.env
    vim autowall.env
    ```
-   Fill in your Unsplash API key and other settings.
+   Fill in your Unsplash API key and other settings. (`setup.sh` also
+   creates `autowall.env` from the template if it is missing, and copies it
+   to `/opt/autowall/autowall.env` — edit that installed copy to change
+   settings after setup.)
+3. **Configure `scripts/place.sh`** (before setup, which copies `scripts/`
+   to `/opt/autowall/`)
+   Edit the destination and source directories in `scripts/place.sh`:
+   ```sh
+   DEST=/mnt/c/Users/<USERNAME>/Pictures/Wallpapers/ for WSL
+   or
+   DEST=/mnt/windows_drive/Users/<USERNAME>/Pictures/Wallpapers/ for dualboot (Please note that for dual boot systems it is assumed that windows install drive is mounted at /mnt/windows_drive)
+   SRC=/opt/autowall/wallpapers/
+   ```
+   Replace `<USERNAME>` with your Windows username.
+4. **Run setup**
+   ```sh
+   bash setup.sh
+   ```
+   Provide sudo permissions if required. This builds the binary with Cargo
+   and installs it, the env file and `scripts/` under `/opt/autowall/`.
 5. **Use autowall** to fetch a new wallpaper
    ```sh
    /opt/autowall/autowall
@@ -69,6 +74,15 @@ Or set up your own cron job to run `/opt/autowall/autowall` as needed.
 
 Please note that wallpapers will be updated when linux is running, if linux was not run even once, say in case of dual boot, then autowall would not have been run and as a result no new wallpapers will be added
 ---
+
+## Development
+
+```sh
+cargo test    # Build + run the test profile (currently no tests)
+cargo clippy  # Lint
+cargo build   # Debug build (what setup.sh installs)
+bash -n setup.sh scripts/place.sh scripts/autowall-cron
+```
 
 ## License
 
