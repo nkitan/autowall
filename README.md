@@ -69,3 +69,7 @@ Or set up your own cron job to run `/opt/autowall/autowall` as needed.
 
 Please note that wallpapers will be updated when linux is running, if linux was not run even once, say in case of dual boot, then autowall would not have been run and as a result no new wallpapers will be added
 ---
+
+## License
+
+MIT — see [LICENSE](LICENSE).
